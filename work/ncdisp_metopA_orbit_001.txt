@@ -1,0 +1,233 @@
+Source:
+           /Users/petercornillon/Git_Repos/agent/data/avhrr_metopA_orbits/metopA_orbit_001.h5
+Format:
+           netcdf4
+Global Attributes:
+           source_collection                  = "AVHRRF_MA-STAR-L2P-v2.80 (C2205121384-POCLOUD)"
+           lat0_ascending_crossing            = -79
+           trimmed_lines_before_next_crossing = 100
+           first_global_line                  = 4413
+           last_global_line                   = 40802
+           first_granule                      = "20070101001000-STAR-L2P_GHRSST-SSTsubskin-AVHRRF_MA-ACSPO_V2.80-v02.0-fv01.0.nc"
+           first_line_in_granule              = 813
+           last_granule                       = "20070101015000-STAR-L2P_GHRSST-SSTsubskin-AVHRRF_MA-ACSPO_V2.80-v02.0-fv01.0.nc"
+           last_line_in_granule               = 1202
+           start_utc                          = "2007-01-01 00:12:16"
+           end_utc                            = "2007-01-01 01:53:20"
+           note                               = "Plain HDF5 (not CF-netCDF); axes are (scan line, pixel). Variables as in the L2P granules, time axis dropped."
+Dimensions:
+           phony_dim_0 = 36390
+           phony_dim_1 = 2048
+Variables:
+    dt_analysis            
+           Size:       2048x36390
+           Dimensions: phony_dim_1,phony_dim_0
+           Datatype:   int8
+           Attributes:
+                       units                 = 'kelvin'
+                       add_offset            = 0
+                       comment               = 'Deviation from reference SST, i.e., dt_analysis = SST - reference SST'
+                       coordinates           = 'lon lat'
+                       long_name             = 'deviation from SST reference'
+                       source                = 'CMC0.2deg-GLOB-v02.0'
+                       scale_factor          = 0.1
+                       valid_max             = 127
+                       valid_min             = -127
+                       _FillValue            = -128
+                       coverage_content_type = 'qualityInformation'
+    l2p_flags              
+           Size:       2048x36390
+           Dimensions: phony_dim_1,phony_dim_0
+           Datatype:   int16
+           Attributes:
+                       comment               = 'L2P common flags in bits 1-6 and data provider flags (from ACSPO mask) in bits 9-16: bit01 (0=IR: 1=microwave); bit02 (0=ocean; 1=land); bit03 (0=no ice; 1=ice); bits04-08 (reserved,set to 0); bit09 (0=radiance valid; 1=invalid); bit10 (0=night; 1=day); bit11 (0=ocean; 1=land); bit12 (0=good quality data; 1=degraded quality data due to "twilight" region); bit13 (0=no glint; 1=glint); bit14 (0=no snow/ice; 1=snow/ice); bits15-16 (00=clear; 01=probably clear; 10=cloudy; 11=clear-sky mask undefined)'
+                       coordinates           = 'lon lat'
+                       flag_masks            = [1      2      4    256    512   1024   2048   4096   8192 -16384]
+                       flag_meanings         = 'microwave land ice invalid day land twilight glint ice probably_clear_or_cloudy_or_undefined'
+                       long_name             = 'L2P flags'
+                       valid_max             = 32767
+                       valid_min             = -32768
+                       coverage_content_type = 'thematicClassification'
+    lat                    
+           Size:       2048x36390
+           Dimensions: phony_dim_1,phony_dim_0
+           Datatype:   single
+           Attributes:
+                       comment               = 'Latitude of retrievals'
+                       long_name             = 'latitude'
+                       standard_name         = 'latitude'
+                       units                 = 'degrees_north'
+                       valid_max             = 90
+                       valid_min             = -90
+                       coverage_content_type = 'coordinate'
+    lon                    
+           Size:       2048x36390
+           Dimensions: phony_dim_1,phony_dim_0
+           Datatype:   single
+           Attributes:
+                       comment               = 'Longitude of retrievals'
+                       long_name             = 'longitude'
+                       standard_name         = 'longitude'
+                       units                 = 'degrees_east'
+                       valid_max             = 180
+                       valid_min             = -180
+                       coverage_content_type = 'coordinate'
+    quality_level          
+           Size:       2048x36390
+           Dimensions: phony_dim_1,phony_dim_0
+           Datatype:   int8
+           Attributes:
+                       comment               = 'SST quality levels: 5 corresponds to clear-sky pixels and is recommended for operational applications and validation;'
+                       coordinates           = 'lon lat'
+                       flag_meanings         = 'missing invalid not_used not_used not_used clear'
+                       flag_values           = [0  1  2  3  4  5]
+                       long_name             = 'quality level of SST pixel'
+                       valid_max             = 5
+                       valid_min             = 0
+                       _FillValue            = -128
+                       coverage_content_type = 'qualityInformation'
+    satellite_zenith_angle 
+           Size:       2048x36390
+           Dimensions: phony_dim_1,phony_dim_0
+           Datatype:   int16
+           Attributes:
+                       add_offset            = 0
+                       comment               = 'satellite zenith angle'
+                       coordinates           = 'lon lat'
+                       long_name             = 'satellite zenith angle'
+                       scale_factor          = 0.01
+                       units                 = 'degrees'
+                       valid_max             = 32767
+                       valid_min             = -32767
+                       _FillValue            = -32768
+                       coverage_content_type = 'referenceInformation'
+    sea_ice_fraction       
+           Size:       2048x36390
+           Dimensions: phony_dim_1,phony_dim_0
+           Datatype:   int8
+           Attributes:
+                       add_offset            = 0
+                       comment               = 'Fractional sea ice cover from reference SST'
+                       coordinates           = 'lon lat'
+                       long_name             = 'sea ice fraction'
+                       scale_factor          = 0.01
+                       source                = 'CMC0.2deg-GLOB-v02.0'
+                       standard_name         = 'sea_ice_area_fraction'
+                       units                 = '1'
+                       valid_max             = 100
+                       valid_min             = 0
+                       _FillValue            = -128
+                       coverage_content_type = 'auxiliaryInformation'
+    sea_surface_temperature
+           Size:       2048x36390
+           Dimensions: phony_dim_1,phony_dim_0
+           Datatype:   int16
+           Attributes:
+                       add_offset            = 273.15
+                       comment               = 'SST obtained by regression with buoy measurements, sensitive to skin SST. Further information at (Petrenko et al., JGR, 2014; doi:10.1002/2013JD020637)'
+                       coordinates           = 'lon lat'
+                       long_name             = 'sea_surface_subskin_temperature'
+                       scale_factor          = 0.01
+                       source                = 'NOAA'
+                       units                 = 'kelvin'
+                       valid_max             = 32767
+                       valid_min             = -200
+                       _FillValue            = -32768
+                       standard_name         = 'sea_surface_subskin_temperature'
+                       coverage_content_type = 'physicalMeasurement'
+    sses_bias              
+           Size:       2048x36390
+           Dimensions: phony_dim_1,phony_dim_0
+           Datatype:   int8
+           Attributes:
+                       units                 = 'kelvin'
+                       add_offset            = 0
+                       comment               = 'Bias is derived against Piecewise Regression SST produced by local regressions with buoys. Subtracting sses_bias from sea_surface_temperature producess more accurate SST at the depth of buoys  Further information at (Petrenko et al., JTECH, 2016; doi:10.1175/JTECH-D-15-0166.1)'
+                       coordinates           = 'lon lat'
+                       long_name             = 'SSES bias estimate'
+                       scale_factor          = 0.016
+                       valid_max             = 127
+                       valid_min             = -127
+                       _FillValue            = -128
+                       coverage_content_type = 'qualityInformation'
+    sses_standard_deviation
+           Size:       2048x36390
+           Dimensions: phony_dim_1,phony_dim_0
+           Datatype:   int8
+           Attributes:
+                       add_offset            = 1
+                       coordinates           = 'lon lat'
+                       comment               = 'Standard deviation of sea_surface_temperature from SST measured by drifting buoys. Further information at (Petrenko et al., JTECH, 2016; doi:10.1175/JTECH-D-15-0166.1)'
+                       long_name             = 'SSES standard deviation'
+                       scale_factor          = 0.01
+                       units                 = 'kelvin'
+                       valid_max             = 127
+                       valid_min             = -127
+                       _FillValue            = -128
+                       coverage_content_type = 'qualityInformation'
+    sst_dtime              
+           Size:       2048x36390
+           Dimensions: phony_dim_1,phony_dim_0
+           Datatype:   int16
+           Attributes:
+                       add_offset            = 0
+                       comment               = 'time plus sst_dtime gives seconds since 1981-01-01 00:00:00 UTC'
+                       coordinates           = 'lon lat'
+                       long_name             = 'time difference from reference time'
+                       scale_factor          = 0.25
+                       units                 = 'seconds'
+                       valid_max             = 32767
+                       valid_min             = -32767
+                       _FillValue            = -32768
+                       coverage_content_type = 'referenceInformation'
+    sst_front_position     
+           Size:       2048x36390
+           Dimensions: phony_dim_1,phony_dim_0
+           Datatype:   int8
+           Attributes:
+                       _FillValue            = -128
+                       comment               = 'Binary indicator of SST front position in the valid SST clear-sky domain: 1 - SST front present, 0 - no front present'
+                       coordinates           = 'lon lat'
+                       long_name             = 'Binary SST front position indicator'
+                       valid_min             = 0
+                       valid_max             = 1
+                       coverage_content_type = 'image'
+    sst_gradient_magnitude 
+           Size:       2048x36390
+           Dimensions: phony_dim_1,phony_dim_0
+           Datatype:   int16
+           Attributes:
+                       _FillValue            = -32768
+                       valid_min             = -32767
+                       valid_max             = 32767
+                       long_name             = 'SST gradient magnitude value'
+                       comment               = 'Gradient magnitude calculated from SST field in all grids with valid SST'
+                       coordinates           = 'lon lat'
+                       scale_factor          = 0.001
+                       add_offset            = 0
+                       units                 = 'kelvin/km'
+                       coverage_content_type = 'physicalMeasurement'
+    time_nadir_s_since_1981
+           Size:       36390x1
+           Dimensions: phony_dim_0
+           Datatype:   double
+           Attributes:
+                       note = "from sst_dtime at pixel 1024, quantised to 0.25 s"
+    wind_speed             
+           Size:       2048x36390
+           Dimensions: phony_dim_1,phony_dim_0
+           Datatype:   int8
+           Attributes:
+                       add_offset            = 25.4
+                       comment               = 'Typically represents surface winds (10 meters above the sea surface)'
+                       coordinates           = 'lon lat'
+                       height                = '10 m'
+                       long_name             = 'wind speed'
+                       scale_factor          = 0.2
+                       source                = 'Wind speed from MERRA-2 data'
+                       standard_name         = 'wind_speed'
+                       units                 = 'm s-1'
+                       valid_max             = 127
+                       valid_min             = -127
+                       _FillValue            = -128
+                       coverage_content_type = 'auxiliaryInformation'

@@ -230,3 +230,6 @@ __marimo__/
 !.agents/**
 !.claude/
 !.claude/**
+
+# Session transcripts contain raw prompts and must not be committed or submitted
+SESSIONS/

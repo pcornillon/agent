@@ -19,3 +19,6 @@ Thumbs.db
 *.arrow
 *.tmp
 *.log
+
+# 129 MB CMR listing; regenerate with cmr_granule_audit.py (exceeds the 100 MB GitHub limit)
+metopA_cmr_granules.csv
