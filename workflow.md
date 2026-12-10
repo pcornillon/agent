@@ -62,11 +62,11 @@ Do not record API keys, credentials, tokens, passwords, unnecessary personal inf
 
 ## Research objective
 
-_Record the scientific question or research objective as soon as it is known._
+Characterise sea surface temperature (SST) gradients in the eastern North Atlantic using AVHRR SST data. Dataset choice and access method still to be settled.
 
 ## Agent and tools
 
-_Record the agent and tools being used when known._
+Claude Code (Sonnet 5.5); `earthaccess` for Earthdata discovery and access.
 
 ## Milestones
 
@@ -79,3 +79,51 @@ _Append short, factual entries below. Include only the fields that are relevant.
 - **Outcome:** Successful, partially successful, failed, or blocked.
 - **Evidence:** Relevant output, artifact path, result identifier, or other verifiable evidence.
 - **Human involvement:** Important participant decisions, corrections, or interventions.
+
+### 2026-12-09 16:40 — Listed OPeNDAP-enabled collections in CMR
+
+- **Task:** List all CMR collections that are OPeNDAP-enabled (participant changed plan from AVHRR-only discovery).
+- **Resources:** CMR collection search (`has_opendap_url=true`), PO.DAAC, GES DISC, OB.DAAC and others.
+- **Outcome:** Successful. 2,780 collections; 799 at POCLOUD, of which about 30 are AVHRR SST.
+- **Evidence:** `work/opendap_collections.tsv`, built by `work/list_opendap_collections.py`.
+- **Human involvement:** Participant redirected the task from AVHRR SST discovery to a catalogue-wide OPeNDAP listing.
+
+### 2026-12-09 17:10 — Identified 1 km AVHRR L2 SST collections for 2002–2024 fronts
+
+- **Task:** Find AVHRR L2 (about 1 km) SST collections covering the eastern North Atlantic (box -30,20,0,60) for 2002–2024.
+- **Resources:** CMR REST API (collections and granules search); PO.DAAC collections `AVHRRF_MA/MB/MC-STAR-L2P-v2.80`, `AVHRR_SST_METOP_A/B-OSISAF-L2P-v1.0`, `AVHRRMTA/B/C_G-NAVO-L2P`.
+- **Outcome:** Partially successful. 1 km coverage found for 2007–2024 (Metop-A, B, C); none found for 2002–2006.
+- **Evidence:** CMR granule hit counts in the box, about 5,300 per collection per year for STAR Metop-A/B/C. One granule's links show data in `podaac-ops-cumulus-protected` and an OPeNDAP link at `opendap.earthdata.nasa.gov`. Granule files not opened.
+- **Human involvement:** Participant specified L2 1 km, 2002–2024, and said "Global" (read as global rather than regional products).
+
+### 2026-12-09 17:45 — Assembled first 10 Metop-A orbits from 10-minute L2P granules
+
+- **Task:** Assemble `AVHRRF_MA-STAR-L2P-v2.80` granules into full orbits, from the ascending −79° crossing to 100 scan lines before the next one, for the first 10 orbits from 2007-01-01.
+- **Resources:** PO.DAAC `AVHRRF_MA-STAR-L2P-v2.80` (C2205121384-POCLOUD); CMR granule search; Earthdata Login via `curl -n`; `h5py`.
+- **Outcome:** Successful. 103 granules (1.7 GB) downloaded; 10 orbit files written (2.1 GB), each about 36,390 scan lines; no granule gaps or seam warnings.
+- **Evidence:** `work/metopA_orbit_summary.csv`, `work/assemble_metopA_orbits.log`, `data/avhrr_metopA_orbits/metopA_orbit_001.h5` to `_010.h5`; crossings 6081.5–6081.8 s apart.
+- **Human involvement:** Participant specified the orbit definition, the first-10-orbits test and the start date. Granule size (10 min, not 5) corrected the participant's assumption.
+
+### 2026-12-09 18:10 — Reviewed MODIS_L2 orbit-assembly software for transfer to AVHRR
+
+- **Task:** Check which parts of the participant's MODIS orbit-assembly software (canonical orbit, start-of-orbit rule, missing/duplicate granule handling) apply to AVHRR L2P granules.
+- **Resources:** `~/Git_Repos/MODIS_L2` (`build_canonical_orbit.m`, `check_for_latlim_crossing_with_clat.m`, `build_orbit.m`, `get_scanline_index.m`); the 10 test orbits already assembled.
+- **Outcome:** Partially successful. Design differences identified; no code changed.
+- **Evidence:** MODIS start rule is the nadir line closest to 79S on the ascending side, not the first line at or beyond it. Earlier storage estimates in this session were wrong (corrected: about 2.4 GB/day of granules, about 3 GB/day of orbit files, global).
+- **Human involvement:** Participant pointed to the MODIS software and the problems met there; the participant's definition of the start line replaces the one used in the first test.
+
+### 2026-12-09 19:05 — Rebuilt 10 Metop-A orbits as netCDF-4 with a canonical orbit
+
+- **Task:** Redo the 10-orbit test with the participant's MODIS start rule (nadir latitude nearest 79S, ascending), a canonical orbit, fixed-length orbit arrays and netCDF-4 output.
+- **Resources:** cached `AVHRRF_MA-STAR-L2P-v2.80` granules for 2007-01-01; `netCDF4` in a venv outside the repo; MATLAB R2025b `ncread` for verification.
+- **Outcome:** Successful for the 10-orbit test. The sample-day checks across 2007–2021 have not been run.
+- **Evidence:** `work/assemble_metopa_orbits_v2.py`, `work/metopA_orbit_summary_v2.csv`, `data/avhrr_metopA_orbits/metopA_orbit_001.nc` to `_010.nc` and `canonical_metopA_nadir_lat.nc`; per-granule position by seam chain and by canonical orbit differs by at most 1 line; SST and lat/lon match the v1 file after scaling (SST max difference 7e-6 K).
+- **Human involvement:** Participant approved the redesign, asked for netCDF output, and corrected the earlier assumption about orbit definition.
+
+### 2026-12-09 18:30 — Audited CMR granule listings for Metop-A (2006-12 to 2021-11)
+
+- **Task:** Find missing, duplicate and irregular granules of `AVHRRF_MA-STAR-L2P-v2.80` for every day, using CMR search results only (no data downloads).
+- **Resources:** CMR granule search; `work/cmr_granule_audit.py`, `work/metopA_cmr_refine.py`.
+- **Outcome:** Successful. 777,522 granules listed; 9,823 of 786,672 ten-minute slots have no granule, 1,505 more have only a partial (off-grid) granule; 76 granules are under 1 MB; no duplicate start times; 4,371 of 5,463 days (80%) are fully clean.
+- **Evidence:** `work/metopA_cmr_summary.txt`, `work/metopA_cmr_gaps.csv`, `work/metopA_cmr_granules.csv`. Worst year 2007 (236 of 365 days clean); longest gap 2019-07-30 10:30 for 863 slots (about 6 days).
+- **Human involvement:** Participant chose the CMR-only check over a 36 GB download sample.
